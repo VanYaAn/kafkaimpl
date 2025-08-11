@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Info</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #orderResult { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <h1>Get Order by ID</h1>
+    <input type="text" id="orderId" placeholder="Enter order ID">
+    <button onclick="getOrder()">Get Order</button>
+    <div id="orderResult"></div>
+    <script>
+        function getOrder() {
+            const orderId = document.getElementById('orderId').value;
+            if (!orderId) {
+                alert('Please enter an order ID');
+                return;
+            }
+            fetch(`/orders/${orderId}`)
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Order not found');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    // Format the data for display
+                    displayOrder(data);
+                })
+                .catch(error => {
+                    document.getElementById('orderResult').innerHTML = `<p>Error: ${error.message}</p>`;
+                });
+        }
+        function displayOrder(order) {
+            // Format the order object as a string, for example, using JSON.stringify with indentation
+            const orderStr = JSON.stringify(order, null, 2);
+            // Or we can create a more user-friendly display
+            // For simplicity, we use a pre tag to show formatted JSON
+            document.getElementById('orderResult').innerHTML = `<pre>${orderStr}</pre>`;
+        }
+    </script>
+</body>
+</html>
